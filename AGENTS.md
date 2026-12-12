@@ -15,13 +15,15 @@ signatures, marker matching, branch behavior and peer compatibility.
 
 ## CI
 
-Use current Node 22 (22.18+) for development and tests that run native TypeScript. `pnpm run type-check`
-checks the library and the CI and release scripts. Reproduce the Test Suite with
-one visible run followed by the report reader from the repo root.
+Use current Node 22 (22.18+) for development and tests that run native TypeScript.
+`pnpm run type-check` checks the library, `scripts/ci/**/*.ts` and
+`scripts/release/*.ts`. The installed example and packed consumer have separate
+checks below. Reproduce the [CI workflow](.github/workflows/ci.yml) Test Suite
+from the repo root. Read the reports only if coverage succeeds.
 
 ```sh
-pnpm run test:coverage --reporter=default --reporter=json --outputFile.json=coverage/tests.json
-node scripts/ci/coverage-summary.ts
+pnpm run test:coverage --reporter=default --reporter=json --outputFile.json=coverage/tests.json &&
+  node scripts/ci/coverage-summary.ts
 ```
 
 CI also enables the GitHub Actions reporter for inline failure annotations.
@@ -30,11 +32,16 @@ to its parent test. Keep the example lockfile aligned with the root package's
 engines and peers when updating them.
 
 After building, run `pnpm --dir .github/scripts install --frozen-lockfile` and
-`pnpm exec tsc -p .github/scripts/tsconfig.json` to check the installed example.
-The hosted E2E job also runs it through the published v1 action. Maintainers
-should review action SHA updates against their upstream tags. See
-[Writing GitHub Actions with TypeScript](obsidian://open?file=03%20-%20Areas%2FEngineering%2FConventions%2FCI%2FWriting%20GitHub%20Actions%20with%20TypeScript)
-or the [Foundations convention](https://github.com/tkstang/foundations/blob/main/conventions/git-ci-release.md#external-typescript-workflow-logic).
+`pnpm exec tsc -p .github/scripts/tsconfig.json` to check `.github/scripts/example.ts`.
+The hosted E2E job also runs it through the published v1 action. Run
+`pnpm run release:pack` to type-check `scripts/release/consumer/consumer.ts`
+against the installed tarball and run the consumer smoke check.
+
+Keep workflow logic in [checked TypeScript files](scripts/ci/) that Node can
+[run without a build](https://nodejs.org/api/typescript.html). Review action
+SHA updates against upstream tags. Maintainers with private access can also see
+the [Foundations convention](https://github.com/tkstang/foundations/blob/main/conventions/git-ci-release.md#external-typescript-workflow-logic)
+and the local vault guide [Writing GitHub Actions with TypeScript](obsidian://open?file=03%20-%20Areas%2FEngineering%2FConventions%2FCI%2FWriting%20GitHub%20Actions%20with%20TypeScript).
 
 ## Release
 
