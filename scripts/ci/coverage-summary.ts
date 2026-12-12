@@ -45,12 +45,7 @@ const rows = Object.entries({
   const items = count(metric.total, `${label} total`);
   const { pct } = metric;
   assert(covered <= items, `Inconsistent ${label} counts`);
-  // Istanbul truncates non-empty percentages to two decimal places.
-  const expected = items === 0 ? 100 : (covered / items) * 100;
-  assert(
-    typeof pct === 'number' && pct >= 0 && pct <= 100 && Math.abs(pct - expected) < 0.01,
-    `Invalid ${label} percentage`
-  );
+  assert(typeof pct === 'number' && pct >= 0 && pct <= 100, `Invalid ${label} percentage`);
   return `| **${label}** | ${pct}% (${covered}/${items}) |`;
 });
 

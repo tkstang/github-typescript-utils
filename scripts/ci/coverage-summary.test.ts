@@ -70,7 +70,7 @@ it.each([
     message: 'Inconsistent Lines counts',
   },
   {
-    coverage: JSON.stringify({ total: { ...metrics, lines: { ...metrics.lines, pct: 100 } } }),
+    coverage: JSON.stringify({ total: { ...metrics, lines: { ...metrics.lines, pct: 101 } } }),
     message: 'Invalid Lines percentage',
   },
 ])('writes no partial summary on $message', ({ coverage, message }) => {

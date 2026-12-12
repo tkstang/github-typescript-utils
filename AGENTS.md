@@ -15,7 +15,7 @@ signatures, marker matching, branch behavior and peer compatibility.
 
 ## CI
 
-Use Node 22.18 or newer on the 22.x line for native TypeScript. `pnpm run type-check`
+Use current Node 22 (22.18+) for development and tests that run native TypeScript. `pnpm run type-check`
 checks the library and the CI and release scripts. Reproduce the Test Suite with
 one visible run followed by the report reader from the repo root.
 
@@ -23,6 +23,11 @@ one visible run followed by the report reader from the repo root.
 pnpm run test:coverage --reporter=default --reporter=json --outputFile.json=coverage/tests.json
 node scripts/ci/coverage-summary.ts
 ```
+
+CI also enables the GitHub Actions reporter for inline failure annotations.
+Totals include tooling. V8 cannot attribute the subprocess reader's execution
+to its parent test. Keep the example lockfile aligned with the root package's
+engines and peers when updating them.
 
 After building, run `pnpm --dir .github/scripts install --frozen-lockfile` and
 `pnpm exec tsc -p .github/scripts/tsconfig.json` to check the installed example.
