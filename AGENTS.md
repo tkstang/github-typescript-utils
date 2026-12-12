@@ -13,6 +13,26 @@ signatures, marker matching, branch behavior and peer compatibility.
 - `RELEASE_TAG=v0.2.4 pnpm run release:prepare` validates without publishing.
   Use `pnpm run release:pack` for archive checks without a tag.
 
+## CI
+
+Use Node 22.18 or newer on the 22.x line for native TypeScript. `pnpm run type-check`
+checks the library and the CI and release scripts. Reproduce the Test Suite with
+one visible run followed by the report reader from the repo root.
+
+```sh
+pnpm run test:coverage --reporter=default --reporter=json --outputFile.json=coverage/tests.json
+node scripts/ci/coverage-summary.ts
+```
+
+After building, run `pnpm --dir .github/scripts install --frozen-lockfile` and
+`pnpm exec tsc -p .github/scripts/tsconfig.json` to check the installed example.
+The hosted E2E job also runs it through the published v1 action. Maintainers
+should review action SHA updates against their upstream tags. See
+[Writing GitHub Actions with TypeScript](obsidian://open?file=03%20-%20Areas%2FEngineering%2FConventions%2FCI%2FWriting%20GitHub%20Actions%20with%20TypeScript)
+or the [Foundations convention](https://github.com/tkstang/foundations/blob/main/conventions/git-ci-release.md#external-typescript-workflow-logic).
+
+## Release
+
 Never hand-edit `dist/` or `.release/`. Preserve the existing package payload.
 Follow the [README release procedure](README.md#release-preparation); publish the
 validated tarball without rebuilding. Release helpers require current Node 22;

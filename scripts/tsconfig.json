@@ -8,6 +8,6 @@
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["release/*.ts"],
+  "include": ["ci/**/*.ts", "release/*.ts"],
   "exclude": []
 }

@@ -1,3 +1,4 @@
+import type * as actionsCore from "@actions/core";
 import {
   pullRequestHasLabels,
   getCurrentPullRequestNumber,
@@ -9,7 +10,7 @@ import {
 } from "github-typescript-utils";
 
 type Ctx = {
-  core: typeof import("@actions/core");
+  core: typeof actionsCore;
   github: ReturnType<typeof import("@actions/github").getOctokit>;
   context: typeof import("@actions/github").context;
   args: {
