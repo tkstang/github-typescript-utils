@@ -1,3 +1,4 @@
+import type { GitHubContext } from "github-typescript-utils";
 import {
   pullRequestHasLabels,
   getCurrentPullRequestNumber,
@@ -8,10 +9,7 @@ import {
   checkBranchExists,
 } from "github-typescript-utils";
 
-type Ctx = {
-  core: typeof import("@actions/core");
-  github: ReturnType<typeof import("@actions/github").getOctokit>;
-  context: typeof import("@actions/github").context;
+type Ctx = GitHubContext & {
   args: {
     testMessage: string;
     testLabels: string[];
