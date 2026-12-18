@@ -1,3 +1,8 @@
+---
+title: github-typescript-utils
+description: TypeScript utilities for GitHub Actions workflows, including GitHub REST API helpers, Octokit context utilities, text formatting, and common workflow functions.
+---
+
 # github-typescript-utils
 
 **TypeScript utilities for GitHub Actions workflows with [`github-typescript`](https://github.com/tkstang/github-typescript).**
@@ -24,7 +29,7 @@ This package provides a comprehensive set of TypeScript utilities for GitHub Act
 
 - ✅ **Type Safety** - Full TypeScript support with comprehensive type definitions
 - ✅ **Universal Compatibility** - Works with all GitHub event types and contexts
-- ✅ **Comprehensive Testing** - 110+ tests with 94%+ code coverage
+- ✅ **Comprehensive Testing** - 110+ tests with 95%+ line coverage across `src/`
 - ✅ **GitHub API Optimized** - Efficient API usage with error handling and paginated sticky-comment lookup
 - ✅ **Developer Friendly** - Intuitive APIs with TypeScript intellisense and JSDoc documentation
 
@@ -663,10 +668,11 @@ export default async function run({ core, github, context }) {
 ## Contributing
 
 1. Clone the repository
-2. Install dependencies: `pnpm install`
+2. Install dependencies: `pnpm install --frozen-lockfile`
 3. Make changes to `src/` files
-4. Build: `pnpm run build`
-5. Test your changes
+4. Run the checks and tests documented in [AGENTS.md](AGENTS.md), including
+   `pnpm run check`, `pnpm run type-check`, and `pnpm run test:run`
+5. Build: `pnpm run build`
 6. Submit a pull request
 
 ## Release preparation

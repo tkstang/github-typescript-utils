@@ -1,3 +1,8 @@
+---
+title: github-typescript-utils agent guide
+description: Repository instructions for agents covering checks, CI expectations, release constraints, and package compatibility rules.
+---
+
 # github-typescript-utils
 
 ESM utilities for GitHub Actions, supporting Node >=20. Development uses current
@@ -37,7 +42,9 @@ The hosted E2E job also runs it through the published v1 action. Run
 `pnpm run release:pack` to type-check `scripts/release/consumer/consumer.ts`
 against the installed tarball and run the consumer smoke check.
 
-Keep workflow logic in [checked TypeScript files](scripts/ci/) that Node can
+Keep workflow logic in checked TypeScript files such as
+[scripts/ci/coverage-summary.ts](scripts/ci/coverage-summary.ts) and
+[scripts/release/validate-tag.ts](scripts/release/validate-tag.ts) that Node can
 [run without a build](https://nodejs.org/api/typescript.html). Review action
 SHA updates against upstream tags. Maintainers with private access can also see
 the [Foundations convention](https://github.com/tkstang/foundations/blob/main/conventions/git-ci-release.md#external-typescript-workflow-logic)
