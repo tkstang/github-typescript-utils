@@ -562,7 +562,6 @@ import type {
 
   // Pull request types
   PullRequestSearchOptions,
-  PullRequestFile,
   AdvancedPRSearchOptions,
 
   // Deployment types
