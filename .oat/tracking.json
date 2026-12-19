@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "docs": {
+    "lastRunAt": "2026-12-19T00:34:42Z",
+    "commitHash": "fd4e5961a28a712d197e6d0d9470c134e54bb80e",
+    "baseBranch": "HEAD",
+    "mode": "full",
+    "formats": [],
+    "artifactPath": ".oat/repo/analysis/docs-2026-12-19-0032.md"
+  },
+  "docsApply": {
+    "lastRunAt": "2026-12-19T00:34:42Z",
+    "commitHash": "fd4e5961a28a712d197e6d0d9470c134e54bb80e",
+    "baseBranch": "HEAD",
+    "mode": "apply",
+    "formats": []
+  }
+}

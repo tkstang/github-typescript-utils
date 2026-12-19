@@ -24,7 +24,7 @@ This package provides a comprehensive set of TypeScript utilities for GitHub Act
 
 - ✅ **Type Safety** - Full TypeScript support with comprehensive type definitions
 - ✅ **Universal Compatibility** - Works with all GitHub event types and contexts
-- ✅ **Comprehensive Testing** - 110+ tests with 94%+ code coverage
+- ✅ **Comprehensive Testing** - 136 tests with 95%+ line coverage in `src/`
 - ✅ **GitHub API Optimized** - Efficient API usage with error handling and paginated sticky-comment lookup
 - ✅ **Developer Friendly** - Intuitive APIs with TypeScript intellisense and JSDoc documentation
 
@@ -271,6 +271,9 @@ const prs = await findPullRequestsByLabels({
 });
 ```
 
+This helper reads a single page of up to `min(limit * 2, 100)` pull requests and
+does not paginate. Use `findPRsWithLabels` for paginated label matching.
+
 #### `addLabelsToPullRequest(options)` / `removeLabelsFromPullRequest(options)`
 
 Manage PR labels:
@@ -305,6 +308,29 @@ const files = await getPullRequestFiles({
 console.log(
   files.map((f) => `${f.filename} (+${f.additions}/-${f.deletions})`)
 );
+```
+
+Returns the files from a single API page of up to 100 entries.
+
+#### `getPullRequest(options)` / `pullRequestHasLabels(options)`
+
+Fetch a pull request by number or check its labels. `pullRequestHasLabels`
+requires all listed labels by default; set `requireAll: false` to match any:
+
+```ts
+const pr = await getPullRequest({
+  ctx: { core, github, context },
+  repo,
+  pullNumber: 123,
+});
+
+const hasLabels = await pullRequestHasLabels({
+  ctx: { core, github, context },
+  repo,
+  pullNumber: 123,
+  labels: ["bug", "ready-for-review"],
+  requireAll: false,
+});
 ```
 
 ### Context Utilities
@@ -347,6 +373,9 @@ import {
   codeBlock,
   createMarkdownTable,
   truncateText,
+  formatDate,
+  parseGitHubDate,
+  delay,
 } from "github-typescript-utils";
 
 // Escape special markdown characters
@@ -366,6 +395,13 @@ const table = createMarkdownTable(
 
 // Truncate long text
 const short = truncateText("Very long text...", 50);
+
+// Format an ISO timestamp and parse a GitHub date string
+const timestamp = formatDate(new Date());
+const parsedDate = parseGitHubDate("2024-01-01T00:00:00Z");
+
+// Delay execution by milliseconds
+await delay(1000);
 ```
 
 ### String Utilities
@@ -472,6 +508,28 @@ const deployments = await listDeployments({
 });
 ```
 
+#### `getDeploymentStatuses(options)` / `deleteDeployment(options)`
+
+Read deployment statuses or delete a deployment. `deleteDeployment` first marks
+the deployment as `inactive` and then deletes it:
+
+```ts
+const statuses = await getDeploymentStatuses({
+  ctx: { core, github, context },
+  repo,
+  deploymentId: deployment.id,
+});
+
+await deleteDeployment({
+  ctx: { core, github, context },
+  repo,
+  deploymentId: deployment.id,
+});
+```
+
+`getDeploymentStatuses` makes a single unpaginated API call and may return only
+the default first page of statuses.
+
 ### Advanced PR Search
 
 #### Enhanced PR Operations
@@ -557,12 +615,13 @@ import type {
   IssueComment,
 
   // Comment types
+  Comment,
+  PullRequestComment,
   StickyCommentOptions,
   CommentSearchOptions,
 
   // Pull request types
   PullRequestSearchOptions,
-  PullRequestFile,
   AdvancedPRSearchOptions,
 
   // Deployment types
@@ -664,11 +723,14 @@ export default async function run({ core, github, context }) {
 ## Contributing
 
 1. Clone the repository
-2. Install dependencies: `pnpm install`
+2. Install dependencies: `pnpm install --frozen-lockfile`
 3. Make changes to `src/` files
-4. Build: `pnpm run build`
-5. Test your changes
-6. Submit a pull request
+4. Run checks: `pnpm run check` and `pnpm run type-check`
+5. Test your changes: `pnpm run test:run`
+6. Build: `pnpm run build`
+7. Submit a pull request
+
+See [AGENTS.md](AGENTS.md) for CI, example, and release validation details.
 
 ## Release preparation
 
