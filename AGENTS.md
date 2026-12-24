@@ -1,7 +1,7 @@
 # github-typescript-utils
 
 ESM utilities for GitHub Actions, supporting Node >=20. Development uses current
-Node 22 from `.nvmrc` and pnpm 10.13.1 from `packageManager`. Preserve helper
+Node 22 from `.nvmrc` and pnpm 10.34.10 from `packageManager`. Preserve helper
 signatures, marker matching, branch behavior and peer compatibility.
 
 ## Checks
