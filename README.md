@@ -734,7 +734,7 @@ See [AGENTS.md](AGENTS.md) for CI, example, and release validation details.
 
 ## Release preparation
 
-Use current Node 22 from `.nvmrc` and pnpm 10.13.1. Consumers support Node >=20;
+Use current Node 22 from `.nvmrc` and pnpm 10.34.10. Consumers support Node >=20;
 release helpers require current Node 22.
 
 ```bash
